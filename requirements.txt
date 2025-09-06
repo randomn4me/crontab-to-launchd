@@ -1,0 +1,7 @@
+# Development dependencies
+pytest>=7.0.0
+black>=22.0.0
+flake8>=4.0.0
+
+# The project itself has no runtime dependencies
+# It uses only Python standard library

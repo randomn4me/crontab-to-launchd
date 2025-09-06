@@ -4,7 +4,7 @@ import sys
 import os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), 'src'))
 
-from crontab_to_launchd.parser import CrontabEntry
+from crontab_to_launchd.parser import CrontabEntry, CrontabParser
 from crontab_to_launchd.generator import LaunchdGenerator
 
 
@@ -42,15 +42,8 @@ class TestLaunchdGenerator:
         assert prog_array[2].text == "/usr/bin/backup.sh"
     
     def test_generate_every_5_minutes(self):
-        entry = CrontabEntry(
-            minute="*/5",
-            hour="*",
-            day="*",
-            month="*",
-            weekday="*",
-            command="/usr/bin/check.sh"
-        )
-        
+        entry = CrontabParser().parse("*/5 * * * * /usr/bin/check.sh")
+
         generator = LaunchdGenerator()
         xml_string = generator.generate(entry, "com.example.check")
         
